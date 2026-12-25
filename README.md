@@ -4,14 +4,11 @@ Are you a new SWE student?
 Feeling cooked in this job market?  
 Do you own a CLI subscription or API key?
 
-Cool, this repo is for you.
-
 Jobby & Leety is a two-agent setup that turns your terminal into a job hunting duo. It works natively in [OpenCode](https://opencode.ai) and should also work with any CLI that reads `AGENTS.md` or `SKILL.md` skills.
 
 - **Jobby** finds roles that match your rules, fills out applications, uploads your resume, drafts answers that sound like you, and logs everything in a tracker. It always stops before Submit so you can check the form first.
 - **Leety** reads that tracker and gets you ready for interviews: LeetCode patterns, system design, CS basics, and behavioral answers built from your real projects.
 
-No made up metrics, no fake skills, and no submitting applications behind your back.
 
 ## What you need
 

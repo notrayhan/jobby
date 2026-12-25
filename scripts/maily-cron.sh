@@ -42,6 +42,8 @@ elif command -v codex >/dev/null 2>&1; then
     MODE="codex"
 elif command -v gemini >/dev/null 2>&1; then
     MODE="gemini"
+elif command -v kiro-cli >/dev/null 2>&1; then
+    MODE="kiro"
 else
     echo "No supported CLI found. Set JOBBY_MAILY_CMD in $CONFIG_FILE." >&2
     exit 1
@@ -92,6 +94,9 @@ fi
             ;;
         gemini)
             gemini -p "$PROMPT"
+            ;;
+        kiro)
+            kiro-cli chat --agent maily --no-interactive --trust-all-tools "$PROMPT"
             ;;
         custom)
             JOBBY_MAILY_PROMPT="$PROMPT" bash -lc "$JOBBY_MAILY_CMD"

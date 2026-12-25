@@ -23,12 +23,20 @@ Instead of one bloated bot doing everything, Jobby splits the work across five a
 
 Use a browser MCP with a persistent profile if you apply on portals that need a login, so your sessions stick around. Appsy pauses at login walls, 2FA, and CAPTCHAs and hands those to you in the browser. Once you clear them and confirm the final review, Appsy clicks Submit and logs it as submitted.
 
+### Setting up MCP servers
+
+Each CLI puts MCP config in a different place (`opencode.jsonc`, `.kiro/settings/mcp.json`, Claude config, etc.), so the easiest way is to let your CLI wire it up:
+
+> "Help me set up a browser MCP server and an email MCP server for this workspace."
+
+Tell it which browser/email you use (for example, Chrome/Brave and Gmail) and it will walk you through adding them for your CLI and OS.
+
 ## Setup
 
 ```bash
 git clone https://github.com/notrayhan/jobby.git
 cd jobby
-opencode   # or claude, codex, gemini, cursor, etc.
+opencode   # or claude, codex, gemini, kiro-cli, cursor, etc.
 ```
 
 Open your CLI in the repo and say "set me up" or "grill me on my application profile."
@@ -81,10 +89,11 @@ To run Maily automatically on a schedule:
 ./scripts/install-maily-cron.sh
 ```
 
-This adds a weekday cron job at 9am and 5pm. It uses OpenCode with the `maily` agent when installed, or auto-detects `claude`, `codex`, or `gemini`. Set `JOBBY_MAILY_CLI=opencode|claude|codex|gemini` to pick one, or `JOBBY_MAILY_CMD` to run any other CLI (`$JOBBY_MAILY_PROMPT` holds the prompt). Put persistent settings in `~/.config/jobby/maily.env`, change the schedule with `JOBBY_MAILY_SCHEDULE`, and test with `./scripts/maily-cron.sh --dry-run` or `./scripts/maily-cron.sh`. Logs go to `~/.local/state/jobby/maily.log`.
+This adds a weekday cron job at 9am and 5pm. It uses OpenCode with the `maily` agent when installed, or auto-detects `claude`, `codex`, `gemini`, or `kiro-cli`. Set `JOBBY_MAILY_CLI=opencode|claude|codex|gemini|kiro` to pick one, or `JOBBY_MAILY_CMD` to run any other CLI (`$JOBBY_MAILY_PROMPT` holds the prompt). Put persistent settings in `~/.config/jobby/maily.env`, change the schedule with `JOBBY_MAILY_SCHEDULE`, and test with `./scripts/maily-cron.sh --dry-run` or `./scripts/maily-cron.sh`. Logs go to `~/.local/state/jobby/maily.log`.
 
 ## Other CLIs
 
+- Kiro (IDE and CLI) picks up `AGENTS.md`, `.kiro/agents/`, and `.kiro/skills/`.
 - Claude Code picks up `CLAUDE.md` and `.claude/skills/`.
 - Codex, Cursor, and other CLIs that read `AGENTS.md` work from the repo root.
 - Gemini CLI picks up `GEMINI.md`.

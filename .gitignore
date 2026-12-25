@@ -1,0 +1,10 @@
+# Personal application details & state (keep off git)
+application_profile.md
+applications.json
+*.pdf
+*.docx
+
+# Environment & local state
+.env
+.DS_Store
+*.log

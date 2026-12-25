@@ -1,0 +1,15 @@
+{
+  "applications": [
+    {
+      "company": "Acme Corp",
+      "role": "Software Engineer, Early Career (2027)",
+      "location": "San Francisco, CA (Hybrid)",
+      "url": "https://careers.acme.example.com/jobs/12345",
+      "date_prepared": "2026-12-24",
+      "status": "ready_to_submit",
+      "source": "Company careers page",
+      "tech_stack": ["Go", "Kubernetes", "PostgreSQL"],
+      "notes": "Cover letter attached focusing on distributed systems project. Paused at final review screen."
+    }
+  ]
+}

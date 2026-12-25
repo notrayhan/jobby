@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "jobby",
+  "websearch": true,
+  "agents": {
+    "jobby": {
+      "description": "Application preparation assistant. Finds matching roles, fills forms up to final review, and logs applications."
+    },
+    "leety": {
+      "description": "Technical interview coach. Drills DSA patterns and behavioral STAR questions tailored to active applications."
+    }
+  }
+}

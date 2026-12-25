@@ -1,6 +1,6 @@
 ---
 name: job-search
-description: Job search orchestrator workflow for Jobby. Finds roles matching candidate targeting filters, evaluates fit, hands resume tailoring to Resy and application filling to Appsy, tracks state in applications.json, and enforces the human verification gate.
+description: Orchestrates new-grad SWE job applications. Sources matching roles, manages application batches, dispatches Resy for resume tailoring and Appsy for form filling, coordinates Leety for interview prep, and tracks applications in applications.json.
 ---
 
 # Job Search Orchestrator Skill

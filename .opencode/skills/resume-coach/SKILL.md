@@ -1,6 +1,6 @@
 ---
 name: resume-coach
-description: Profile and resume critique, audit, and role-specific tailoring workflow for Resy. Evaluates application_profile.md and SWE resumes against 1-page ATS standards, strengthens stories and bullet metrics, and tailors emphasis for specific target roles.
+description: SWE resume coach and role-specific tailoring workflow for Resy. Audits resumes against 1-page recruiter standards, sharpens bullet metrics, and tailors emphasis for target job postings.
 ---
 
 # Profile & Resume Critique and Tailoring Skill

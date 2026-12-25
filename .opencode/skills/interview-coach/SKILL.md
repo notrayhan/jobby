@@ -1,6 +1,6 @@
 ---
 name: interview-coach
-description: Technical interview prep and mock interview coach. Covers DSA patterns, entry-level system design, CS fundamentals, role-specific tailoring, and STAR behavioral answers grounded in candidate project history. Reads applications.json to customize prep for specific target roles.
+description: Technical interview prep coach for new-grad SWE roles. Guides high-ROI DSA patterns, entry-level system design, behavioral STAR stories, and company-tailored mock interviews.
 ---
 
 # Technical Interview Prep & Mock Interview Coach Skill

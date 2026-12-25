@@ -1,6 +1,6 @@
 ---
 name: application-submit
-description: Application portal navigation, form autofill, and submission workflow for Appsy. Opens job portals, uploads resumes, fills fields from the candidate profile, drafts custom answers from the story bank, and enforces the human verification stop before Submit.
+description: Application portal navigator and form autofill workflow for Appsy. Navigates ATS portals, attaches tailored resumes, fills profile defaults, and halts at final review for human verification before submit.
 ---
 
 # Application Portal Navigation & Form Submission Skill

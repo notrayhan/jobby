@@ -73,6 +73,14 @@ Specify your strict rules so Jobby skips irrelevant or undesirable job listings:
   - **Excluded Companies:** [List any companies you explicitly do NOT want to apply to]
   - **Temporary Pauses:** [e.g. Pause applications to Company Z until Jan 15 while awaiting recruiter follow-up]
 
+### Where to Find Jobs (Optional)
+
+Leave this blank to use the default source order: company career pages and ATS boards first, then job boards as leads that must be checked on the company page. Add notes only if you want to override or narrow it.
+
+- **Preferred Boards / ATS Sites:** [e.g. Wellfound, company Greenhouse boards, OSS company boards]
+- **Companies to Watch:** [e.g. specific companies or teams you want Jobby to check regularly]
+- **Sources to Skip:** [e.g. avoid aggregators that hide the company name, specific sites, or staffing agencies]
+
 ---
 
 ## 5. Technical Skills & Tools

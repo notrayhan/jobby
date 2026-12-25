@@ -24,7 +24,9 @@ Never invent skills, companies, tools, metrics, or experiences. Respect "light f
 
 ---
 
-## 2. Targeting & Pre-Flight Filters
+## 2. Role Sourcing, Targeting & Pre-Flight Filters
+
+When the candidate asks you to find roles or apply to what fits, search for live postings that match `application_profile.md`: company career pages, ATS boards (Greenhouse, Lever, Ashby, Workday), job boards, new-grad lists, and open-source boards when relevant. Open each posting to check it is live. Log matches as `found` or `shortlisted`, log rejects under `dropped` with a reason, and pick a batch of 3-5 best fits. Never invent a listing. If the candidate pastes a posting URL directly, evaluate that too.
 
 When evaluating a job posting or application URL:
 1. **Duplicate Check:** Check `applications.json` to ensure the role or company has not already been logged or submitted.

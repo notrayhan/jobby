@@ -20,7 +20,21 @@ Before executing this skill, ensure the workspace contains:
 
 ## 2. Step-by-Step Execution Workflow
 
-### Step 1: Pre-Flight Check & Duplicate Prevention
+### Step 1: Find Roles from the Profile
+When the candidate asks Jobby to find roles or apply to what fits, start here instead of waiting for a job URL.
+- Read the targeting filters, priority signals, resume rules, skills, and job sources from `application_profile.md`.
+- Use the source list in the profile if present. Otherwise use this default order:
+  1. Company career pages and ATS boards: Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Taleo.
+  2. New-grad job lists and job boards like LinkedIn or Indeed as discovery leads only. Always open the real company or ATS page before preparing an application.
+  3. Open-source and community boards when the profile prioritizes them.
+- Respect any preferred companies, preferred boards, or skip list in the profile.
+- Open each promising posting to make sure it is live, then check the requirements against YOE, location, work style, exclusions, pauses, and the candidate's verified skills.
+- Skip anything already in `applications.json`.
+- Log promising roles as `found` or `shortlisted` with company, role, location, region, work_model, url, ats, salary, date_found, and fit_notes. Record bad listings under `dropped` with a reason.
+- Pick a batch of 3-5 best-fit roles, show the candidate a short list, and continue into preparing the applications. If the candidate pastes a job URL directly, still run the checks in Step 2.
+- Never invent a listing. If a posting cannot be verified, drop it or note why.
+
+### Step 2: Pre-Flight Check & Duplicate Prevention
 - **Inspect `applications.json`:**
   - Search by company name and posting URL.
   - If already logged with status `submitted`, `oa`, `interview`, `offer`, `rejected`, or `historical`, notify the candidate and skip.
@@ -31,13 +45,13 @@ Before executing this skill, ensure the workspace contains:
   - If a role fails filters, explain why and ask if the candidate wants to proceed anyway, drop it, or skip it.
 - **Batch Cadence:** Work in batches of **3–5 applications** (~15–25/week) unless the candidate prefers a different pace. Log promising roles as `found` or `shortlisted` before preparing them.
 
-### Step 2: Portal Navigation & Document Attachment
+### Step 3: Portal Navigation & Document Attachment
 - Open the job URL in the browser.
 - Detect the applicant tracking system (ATS), such as Greenhouse, Lever, Ashby, Workday, SmartRecruiters, or Taleo.
 - Attach `Base_Resume.pdf` from the workspace root. If resume tailoring is requested, produce a tailored 1-page PDF and upload that instead.
 - Verify that parsed fields match the candidate profile without corruption.
 
-### Step 3: Resume Tailoring (When Requested)
+### Step 4: Resume Tailoring (When Requested)
 - Always base tailored resumes on `Base_Resume.pdf` / the candidate's baseline resume.
 - Keep every tailored resume **strictly 1 page**, clean, high-level, metric-driven, and **100% accurate**.
 - Reorder and emphasize the most relevant verified skills, projects, and experience bullets for the role so the candidate can expand naturally in interviews.
@@ -45,7 +59,7 @@ Before executing this skill, ensure the workspace contains:
 - Respect candidate accuracy guardrails and "do not oversell" notes.
 - If the candidate listed a swap-option project for certain role types, swap it in only if the resume still fits on 1 page.
 
-### Step 4: Form Field Autofill
+### Step 5: Form Field Autofill
 Populate all required and optional form fields according to `application_profile.md`:
 - **Personal Details:** Full name, preferred name, email, phone number, location, LinkedIn, GitHub, portfolio link.
 - **Education:** Degree name, university, graduation month/year, GPA (enter **only if strictly required**; keep off otherwise).
@@ -60,7 +74,7 @@ Populate all required and optional form fields according to `application_profile
   - If a numeric range is mandatory, use the candidate's specified geography range (e.g. US vs. EU/UK).
 - **Start Date / Notice Period:** Enter the candidate's earliest available start date or notice period.
 
-### Step 5: Drafting Custom Responses & Cover Letters
+### Step 6: Drafting Custom Responses & Cover Letters
 When the portal includes open-ended questions or requests a cover letter:
 - Draw directly from the candidate's STAR story bank and signature story in `application_profile.md`.
 - Match technical themes in the job description to the candidate's most relevant projects and core strengths.
@@ -69,7 +83,7 @@ When the portal includes open-ended questions or requests a cover letter:
 - **Never hallucinate tools, metrics, or responsibilities.**
 - If an open-ended question asks something the profile doesn't cover, pause and ask the candidate rather than guessing.
 
-### Step 6: The Human Verification Hard Stop
+### Step 7: The Human Verification Hard Stop
 **MANDATORY SAFETY PROTOCOL:**
 - Complete the form through to the final review screen.
 - **NEVER CLICK SUBMIT.**
@@ -89,7 +103,7 @@ When the portal includes open-ended questions or requests a cover letter:
   > *"Everything is populated and paused at the final confirmation screen. Please review the browser window and confirm when you would like this submitted."*
 - Once the candidate explicitly confirms, click **Submit** and record the confirmation. If the candidate says they submitted manually, don't double-click Submit—just log it.
 
-### Step 7: Tracking & State Persistence
+### Step 8: Tracking & State Persistence
 - Record the entry in `applications.json` using the shared schema:
   ```json
   {
@@ -114,7 +128,7 @@ When the portal includes open-ended questions or requests a cover letter:
 - Use `ready_to_submit` while awaiting confirmation; update to `submitted` and set `date_applied` once the candidate confirms.
 - Update `last_updated` on the tracker. Record dropped roles with a reason under `dropped`, and recruiter threads under `contacts`.
 
-### Step 8: Selective Outreach & Email Tracking (Optional)
+### Step 9: Selective Outreach & Email Tracking (Optional)
 - **LinkedIn / Recruiter Outreach:** Only for select roles the candidate is most excited about. Find relevant early-career recruiters or team engineers, then draft short, genuine notes in the candidate's voice for the candidate to send.
 - **Gmail Tracking:** If connected, monitor Gmail for confirmations, OAs, interviews, recruiter replies, and rejections. Track them under `Job Search` labels and update `applications.json` statuses and deadlines accordingly.
 

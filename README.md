@@ -12,7 +12,7 @@ Jobby & Leety is a two-agent setup that turns your terminal into a job hunting d
 ## What you need
 
 - Any AI coding CLI with a model subscription or API key set up (OpenCode gives you the full `jobby` / `leety` agent picker).
-- A browser tool or browser MCP server connected to your CLI so Jobby can navigate job portals. No browser hookup? It can still check roles, draft answers, and log applications for you to paste in.
+- A browser tool or browser MCP server connected to your CLI, plus web search, so Jobby can find listings and navigate job portals. No browser hookup? It can still check roles, draft answers, and log applications for you to paste in.
 - Your 1-page resume as a PDF.
 - Optional: email MCP access so Jobby can read email verification codes and track confirmations. SMS or other 2FA gets handed to you to enter.
 
@@ -36,13 +36,13 @@ The grilling flow is based on Matt Pocock's `grill-me` pattern, adapted for appl
 
 ## Using Jobby
 
-Paste a posting and say:
+Say something like:
 
-> "Here's a job posting: `https://jobs.example.com/swe-new-grad`. Check it against my filters and prepare the application."
+> "Find me 5 new-grad SWE roles that match my profile and prep the applications."
 
-Jobby checks your filters (skips duplicates, 3+ YOE, staffing agencies, excluded companies, wrong locations/work style), optionally tailors your resume, fills the form with your defaults, and drafts answers from your profile stories. Then it stops at the final review and waits for your go-ahead before clicking Submit. If a form asks something your profile doesn't cover, it asks you instead of making it up.
+Jobby searches live postings that match your profile filters: locations, work style, level, exclusions, and priority signals. It opens each posting to check it is live, skips duplicates, and drops roles that do not fit. Then it picks a batch of 3 to 5, fills the forms with your defaults, and drafts answers from your profile stories. It stops at the final review and waits for your go-ahead before clicking Submit. If a form asks something your profile does not cover, it asks you instead of making it up.
 
-Applications are tracked through the full lifecycle (`found` → `shortlisted` → `ready_to_submit` → `submitted` → `oa` → `interview` → `offer`), plus dropped roles and recruiter contacts. It can also draft short recruiter outreach and track confirmation/interview emails in Gmail if you connect it.
+You can still paste a specific job link if you already have one. Applications are tracked through the full lifecycle (`found` → `shortlisted` → `ready_to_submit` → `submitted` → `oa` → `interview` → `offer`), plus dropped roles and recruiter contacts. It can also draft short recruiter outreach and track confirmation and interview emails in Gmail if you connect it.
 
 ## Using Leety
 
@@ -63,7 +63,7 @@ Skills are project-scoped, so they won't show up in your other repos.
 
 ## Make it yours
 
-- Target cities, work style, and blocked companies: `application_profile.md` Section 4.
+- Target cities, work style, blocked companies, preferred job sources, and companies to watch: `application_profile.md` Section 4.
 - Stories, signature story, and accuracy notes: Section 6.
 - Salary, EEO, cover letters, outreach, and batch cadence: Section 7.
 - Voice, strengths, and culture-fit details: Section 8.

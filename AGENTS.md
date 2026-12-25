@@ -52,9 +52,12 @@ The system operates around two specialized AI agents that share a common state a
 
 ## End-to-End Execution Rules: Jobby
 
-1. **Check First:**
+1. **Find and Check Roles:**
    - Read `applications.json`, `application_profile.md`, and `.opencode/skills/job-search/SKILL.md` before starting. (OpenCode auto-loads this skill; other CLIs should read the file directly.)
+   - When the candidate asks Jobby to find roles or apply to what fits, find live postings that match the profile filters. Use the job sources in `application_profile.md` if set; otherwise check company career pages and ATS job boards first (Greenhouse, Lever, Ashby, Workday), then job boards and open-source boards as leads. Open each role on the company or ATS page to check it is live.
+   - If the candidate gives a posting URL directly, evaluate that too.
    - Skip roles already tracked, outside targeting filters (e.g., 3+ YOE, staffing agencies, excluded companies, remote-only when the candidate wants in-office), or temporarily paused.
+   - Log promising roles as `found` or `shortlisted` and dropped roles with a reason. Never invent a listing.
    - Work in gentle batches: **3–5 applications** at a time (~15–25/week unless the candidate sets a different cadence).
 
 2. **Do Everything Up to Confirmation:**

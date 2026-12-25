@@ -9,3 +9,5 @@ resumes/
 .env
 .DS_Store
 *.log
+
+.handoff.md

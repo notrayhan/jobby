@@ -16,6 +16,8 @@ Before opening a portal, read:
 - `applications.json` — check the role is logged and not already submitted.
 - The tailored 1-page resume file path from Resy/Jobby (saved under `resumes/`). If no tailored resume path is provided, stop and ask Jobby/Resy to tailor it first.
 
+- **Dedicated Session Per Role:** Appsy must always run in a dedicated, fresh session for each application. Never chain multiple portals or applications in a single session, preventing browser DOM snapshots from snowballing token usage.
+
 Never invent answers, metrics, or skills. If a required form question is not covered in `application_profile.md`, pause and ask the candidate.
 
 ---

@@ -47,7 +47,8 @@ When the candidate asks Jobby to find roles or apply to what fits, start here in
 - Jobby records the returned file path as `tailored_resume_path` in `applications.json`.
 
 ### Step 4: Prepare Applications with Appsy
-- Delegate each shortlisted application to **Appsy** (`.opencode/skills/application-submit/SKILL.md`) as soon as its tailored resume is ready.
+- Delegate each shortlisted application to **Appsy** (`.opencode/skills/application-submit/SKILL.md`) in a dedicated, fresh subagent session as soon as its tailored resume is ready.
+- **Session Isolation:** Always spawn Appsy in a fresh subagent session per application. Never reuse an existing subagent across different portals or pull raw browser DOM snapshots into the orchestrator thread.
 - Provide Appsy: company, role, URL, tailored resume path from Resy, candidate profile, and any custom answer guidance from the story bank.
 - Appsy navigates the portal, uploads the tailored resume, autofills fields, drafts answers, and pauses at the final review screen.
 - Have Appsy return only a short structured summary (URL, ATS, uploaded path, fields filled, judgment calls, blockers) so Jobby's context stays lean.

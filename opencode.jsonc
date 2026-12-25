@@ -4,10 +4,10 @@
   "websearch": true,
   "agents": {
     "jobby": {
-      "description": "Application preparation assistant. Finds matching roles, fills forms up to final review, and logs applications."
+      "description": "Dedicated new-grad SWE job search and application assistant. Finds matching roles, tailors metric-driven resumes and answers, pauses right before final submit, and tracks state in applications.json."
     },
     "leety": {
-      "description": "Technical interview coach. Drills DSA patterns and behavioral STAR questions tailored to active applications."
+      "description": "Dedicated technical interview preparation and mock interview coach. Drills LeetCode/DSA patterns, system design, CS fundamentals, and STAR behavioral answers tailored to companies in applications.json."
     }
   }
 }

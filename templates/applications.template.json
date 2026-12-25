@@ -1,15 +1,103 @@
 {
+  "schema_version": 1,
+  "owner": "Your Name",
+  "last_updated": "2026-12-24",
+  "status_values": [
+    "found",
+    "shortlisted",
+    "tailoring",
+    "ready_to_submit",
+    "submitted",
+    "oa",
+    "interview",
+    "offer",
+    "rejected",
+    "withdrawn",
+    "skipped",
+    "historical"
+  ],
+  "rules": {
+    "batch_size": "3-5 applications per batch (15-25/week); always pause before final Submit for candidate verification",
+    "level": "new-grad / entry-level, 0-2 YOE; skip 3+ YOE",
+    "work_model": "in-office or hybrid only; skip remote-only",
+    "skip": [
+      "staffing/recruiting agencies",
+      "any excluded companies listed in application_profile.md"
+    ],
+    "resume": "1 page, metric-driven, 100% honest; never add skills listed as basic familiarity"
+  },
   "applications": [
     {
-      "company": "Acme Corp",
+      "id": "acme-swe-newgrad-2027",
+      "company": "Acme Systems",
       "role": "Software Engineer, Early Career (2027)",
-      "location": "San Francisco, CA (Hybrid)",
+      "location": "San Francisco, CA",
+      "region": "US",
+      "work_model": "Hybrid",
       "url": "https://careers.acme.example.com/jobs/12345",
-      "date_prepared": "2026-12-24",
+      "ats": "Greenhouse",
       "status": "ready_to_submit",
-      "source": "Company careers page",
-      "tech_stack": ["Go", "Kubernetes", "PostgreSQL"],
-      "notes": "Cover letter attached focusing on distributed systems project. Paused at final review screen."
+      "date_found": "2026-12-24",
+      "posted_date": "2026-11-15",
+      "salary": "$120,000 - $140,000 USD",
+      "date_applied": null,
+      "tailored_resume_path": null,
+      "fit_notes": "Matches Java/Python stack and hybrid city preference.",
+      "notes": "Paused at final review screen. Custom short-answer drafted from distributed systems story."
+    },
+    {
+      "id": "techstream-swe-newgrad-2027",
+      "company": "TechStream Media",
+      "role": "Associate Software Engineer, New Grad",
+      "location": "Seattle, WA",
+      "region": "US",
+      "work_model": "In-office",
+      "url": "https://jobs.techstream.example.com/postings/8841",
+      "ats": "Lever",
+      "status": "oa",
+      "date_found": "2026-12-20",
+      "posted_date": "2026-12-01",
+      "salary": "$105,000 - $125,000 USD",
+      "date_applied": "2026-12-20",
+      "tailored_resume_path": null,
+      "fit_notes": "Strong match for backend API and caching project.",
+      "notes": "HackerRank OA received Dec 22. 90-minute assessment covering DSA and REST APIs. Due Dec 29."
+    },
+    {
+      "id": "cloudforge-swe1-infra-dublin",
+      "company": "CloudForge Technologies",
+      "role": "Software Engineer 1 - Infrastructure",
+      "location": "Dublin, Ireland",
+      "region": "Ireland/EU",
+      "work_model": "Hybrid",
+      "url": "https://cloudforge.example.com/careers/dub-swe-1",
+      "ats": "Ashby",
+      "status": "interview",
+      "date_found": "2026-12-18",
+      "posted_date": "2026-11-20",
+      "salary": "€55,000 - €65,000 EUR",
+      "date_applied": "2026-12-18",
+      "tailored_resume_path": null,
+      "fit_notes": "Python/Linux/CI/CD stack; open-source infrastructure team.",
+      "notes": "Technical round 1 scheduled for Jan 5. Leety practice focus: concurrency, Linux diagnostics, CI/CD."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Recruiter Name",
+      "company": "Acme Systems",
+      "role": "Early Talent Recruiter",
+      "email": "recruiter@acme.example.com",
+      "channel": "Email",
+      "status": "awaiting_reply",
+      "notes": "Sent follow-up Dec 20. Out of office until Dec 30."
+    }
+  ],
+  "dropped": [
+    {
+      "company": "RemoteFirst Corp",
+      "role": "Software Engineer, New Grad",
+      "reason": "Remote-only role; outside in-office/hybrid preference"
     }
   ]
 }

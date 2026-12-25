@@ -1,88 +1,192 @@
-# Grad Job Hunt & Interview Prep Assistant
+# Jobby & Leety
 
-A dual-agent AI workspace designed for new-grad software engineers. It automates repetitive job application tasks, enforces a human confirmation stop before submission, and turns your application history into customized technical interview practice.
+Are you a new SWE student?  
+Feeling cooked in this job market?  
+Do you own a CLI subscription or API key?
 
-Built for [OpenCode](https://opencode.ai).
+Cool, this repo is for you.
 
----
+Jobby & Leety is a two-agent setup that turns your terminal into a job hunting duo. It works natively in [OpenCode](https://opencode.ai) and should also work with any CLI that reads `AGENTS.md` or `SKILL.md` skills.
 
-## Why I Made This
+- **Jobby** finds roles that match your rules, fills out applications, uploads your resume, drafts answers that sound like you, and logs everything in a tracker. It always stops before Submit so you can check the form first.
+- **Leety** reads that tracker and gets you ready for interviews: LeetCode patterns, system design, CS basics, and behavioral answers built from your real projects.
 
-Job hunting as a new graduate is frustrating:
-1. **Repetitive Form Fatigue:** You type the same contact info, education, and work authorization answers into dozens of job portals.
-2. **Scattered Tracking:** It is easy to forget which companies you applied to, which tech stacks they use, and what answers you wrote.
-3. **Generic Interview Prep:** Most candidates practice random LeetCode questions that have nothing to do with the specific companies currently in their interview pipeline.
+No made up metrics, no fake skills, and no submitting applications behind your back.
 
-This project solves all three problems by combining two specialized AI agents around a single, shared JSON state file.
+## What you need
 
----
+- Any AI coding CLI you already use. OpenCode gives you the full `jobby` and `leety` agent picker out of the box.
+- A model subscription or API key set up in your CLI. Use whatever provider you vibe with.
+- A browser tool or browser MCP server connected to your CLI so Jobby can actually click around job portals.
+- Your 1 page resume as a PDF.
+- Optional: email tool/MCP access so Jobby can read email verification codes and track confirmations. If a portal sends 2FA by SMS or something else, Jobby just pauses and asks you to enter it.
 
-## Architecture & How It Works
+A note on browser automation: Jobby uses your CLI's browser tools to open portals, upload your resume, and fill forms. If you're applying through portals with logins, use a browser MCP with a persistent profile so your session cookies stick around. Don't save passwords in the repo or chat. No browser automation hooked up? Jobby can still check the role, draft your answers, and log the application, then tell you exactly what to paste where. If a portal hits you with a login wall, 2FA prompt, or CAPTCHA, Jobby pauses and hands that part to you in the browser. Once you clear it and confirm the final review, Jobby can hit Submit and log it as submitted.
 
-This repository defines two specialized agents that share the same directory:
+That's the whole setup. You put in your info, Jobby and Leety handle the annoying parts.
+
+## How it works
+
+Both agents share two local files as the source of truth:
 
 ```text
-├── applications.json         <-- Shared application database (JSON state)
-├── application_profile.md    <-- Your background, story bank, and hard filters
-├── Base_Resume.pdf           <-- Your 1-page baseline resume
-└── .opencode/
-    └── agents/
-        ├── jobby.md          <-- Agent 1: The Application Hunter & Tracker
-        └── leety.md          <-- Agent 2: The Interview Prep Coach
+jobby-leety/
+├── application_profile.md         <-- You fill this in: identity, filters, skills, STAR stories, voice
+├── applications.json              <-- Shared tracker: companies, roles, stacks, status
+├── Base_Resume.pdf                <-- Your 1-page baseline resume
+├── opencode.jsonc                 <-- Registers the OpenCode agents + default agent
+├── AGENTS.md                      <-- Workspace rules and safety guardrails (all CLIs)
+├── CLAUDE.md / GEMINI.md          <-- Context pointers for Claude Code / Gemini CLI
+├── templates/                     <-- Copy-paste starter templates
+│   ├── application_profile.template.md
+│   ├── applications.template.json
+│   └── Base_Resume.template.md
+├── .opencode/
+│   ├── agents/
+│   │   ├── jobby.md               <-- Agent 1: application assistant
+│   │   └── leety.md               <-- Agent 2: interview coach
+│   └── skills/                    <-- Project-scoped skills (only active inside this repo)
+│       ├── job-search/SKILL.md    <-- Jobby's application workflow
+│       └── interview-coach/SKILL.md <-- Leety's coaching workflow
+├── .claude/skills/                <-- Thin skill wrappers for Claude Code discovery
+├── scripts/
+│   └── verify-setup.sh            <-- Checks your setup before you start
+└── LICENSE                        <-- MIT
 ```
 
-### 1. Jobby (The Application Hunter)
-* **Filters Roles:** Evaluates job postings against your strict rules (e.g., skips 3+ YOE, staffing agencies, or unwanted locations).
-* **Drafts Honest Answers:** Draws answers directly from your pre-written STAR story bank. It never fabricates experience or metrics.
-* **Human-in-the-Loop Stop:** Fills forms through the final review screen, then **stops** and prompts you to verify everything before clicking submit.
-* **Logs State:** Automatically updates `applications.json` with the company name, role, tech stack, and link.
+Jobby applies and logs. Leety sees what's in your pipeline and preps you for those exact companies.
 
-### 2. Leety (The Interview Coach)
-* **Company-Specific Prep:** Reads `applications.json` to see where you applied. If you have an interview with Company X, Leety tailors mock questions to their tech stack.
-* **Socratic DSA Drilling:** Drills core coding patterns (Two Pointers, Sliding Window, Trees, Dynamic Programming) using progressive hints rather than giving away solutions.
-* **STAR Behavioral Practice:** Rehearses behavioral questions using the real projects and metrics listed in your profile.
+```text
+application_profile.md  ──►  JOBBY  ──►  fills portal + pauses for your OK
+                                 │
+                                 ▼
+                          applications.json  ──►  LEETY  ──►  mock rounds for that pipeline
+```
 
----
+### Using another CLI
 
-## Getting Started
+OpenCode gets you native `jobby` and `leety` agents and auto-discovers the project skills. If you use something else:
 
-### 1. Clone the Repository
+- **Claude Code** picks up `CLAUDE.md` and the `.claude/skills/` wrappers automatically.
+- **Codex, Cursor, or any CLI that reads `AGENTS.md`** works from the repo root. Tell it to "act as Jobby" or "act as Leety" and it follows the rules and skills.
+- **Gemini CLI** picks up `GEMINI.md`, which points to `AGENTS.md`.
+- **Anything else** can read `AGENTS.md` and `.opencode/skills/job-search/SKILL.md` (or `.opencode/skills/interview-coach/SKILL.md`).
+
+All the skills stay scoped to this repo, so they won't show up in your other projects.
+
+## Setup
+
+### 1. Clone it
+
 ```bash
-git clone https://github.com/your-username/grad-job-hunt-assistant.git
-cd grad-job-hunt-assistant
+git clone https://github.com/notrayhan/jobby-leety.git
+cd jobby-leety
 ```
 
-### 2. Add Your Information
-To make the agents work for you, add three files (templates provided):
+### 2. Copy the templates
 
-1. **Create your application profile:**
-   ```bash
-   cp templates/application_profile.template.md application_profile.md
-   ```
-   Open `application_profile.md` and fill in your education, work authorization, targeting filters, and 2–4 project stories.
-
-2. **Initialize your tracker:**
-   ```bash
-   cp templates/applications.template.json applications.json
-   ```
-
-3. **Add your baseline resume:**
-   Place your 1-page PDF resume in the root folder as `Base_Resume.pdf`.
-
-### 3. Run OpenCode
-Start OpenCode inside the project directory:
 ```bash
-opencode
+cp templates/application_profile.template.md application_profile.md
+cp templates/applications.template.json applications.json
 ```
 
-* **By default**, the workspace starts as **Jobby**. Paste a job posting URL and say:
-  > *"Prepare an application for this role."*
-* **To switch to Leety for interview prep**, select the `leety` agent and say:
-  > *"I have an interview next week for the first company in applications.json. Let's do a mock technical round."*
+The tracker template has sample applications, a contact, a dropped role, and the full status flow. Keep them as examples or delete them as you add real ones.
 
----
+### 3. Fill in your info
 
-## Privacy & Security
+The agents only work as well as you're willing to make them work. Be as detailed as you can in `application_profile.md`: real metrics, real stories, real filters, your real voice. Jobby and Leety can't read your mind, and they're built not to make stuff up. The more honest detail you give them, the better your answers and mock rounds will be.
 
-* **Never commit personal PII:** `application_profile.md`, `applications.json`, and `*.pdf` files are listed in `.gitignore` by default.
-* **Zero Credential Storage:** The agents never ask for or store passwords. If an application requires a login or CAPTCHA, complete that step manually in your browser, then let the agent resume.
+Open `application_profile.md` and fill in:
+
+- Contact details and education
+- Work authorization (US citizen, green card, visa, EU passport, etc.)
+- Target locations and work style (in-office / hybrid / remote)
+- Companies or roles you refuse to apply to
+- Resume rules and skills you actually know vs skills you only "sort of" know
+- 2 to 4 real project or internship stories in STAR format, plus your signature story and accuracy notes
+- Salary, EEO, cover letter, outreach, and batch preferences
+- Your voice, core strengths, and interests for culture-fit prompts
+
+Then drop your 1 page PDF resume in the root folder as:
+
+```text
+Base_Resume.pdf
+```
+
+Not sure how to format it? Check `templates/Base_Resume.template.md`.
+
+### 4. Check your setup
+
+```bash
+./scripts/verify-setup.sh
+```
+
+### 5. Run your CLI
+
+```bash
+opencode   # or claude, codex, gemini, cursor, etc.
+```
+
+In OpenCode, Jobby is the default agent. In other CLIs, say "act as Jobby" and paste a job URL. Let it cook.
+
+## Using Jobby
+
+Paste a posting and say something like:
+
+> "Here's a job posting: `https://jobs.example.com/swe-new-grad`. Check it against my filters and prepare the application."
+
+Here's what Jobby does:
+
+1. **Checks your filters.** Skips duplicates, 3+ YOE roles, staffing agencies, excluded companies, and roles that don't match your locations or work style. Works in batches of 3 to 5.
+2. **Tailors your resume if you ask.** Keeps it 1 page, metric-driven, and 100% honest based on your baseline resume and profile rules.
+3. **Fills the form.** Uploads `Base_Resume.pdf` and fills your info, work auth, EEO defaults, and salary defaults.
+4. **Drafts real answers.** Pulls from your `application_profile.md` stories and voice. If a form asks something your profile doesn't cover, it asks you instead of making it up.
+5. **Stops before Submit.** Shows you a summary of everything filled and drafted, then waits for your go-ahead.
+6. **Logs it.** Tracks the whole lifecycle in `applications.json` (`found` → `shortlisted` → `ready_to_submit` → `submitted` → `oa` → `interview` → `offer`), plus dropped roles and recruiter contacts.
+7. **Optional extras.** Drafts short recruiter outreach for select roles, and can track confirmation and interview emails in Gmail if you connect it.
+
+Logins, 2FA, and CAPTCHAs get handed back to you in the browser. Jobby never stores passwords or tries to bypass human checks.
+
+## Using Leety
+
+Switch to the `leety` agent in OpenCode, then say:
+
+> "I have an interview with the second company in `applications.json`. Run me through a mock round."
+
+Leety does a few things:
+
+1. **Reads your pipeline.** Checks `applications.json` for the company, role, tech stack, and deadlines.
+2. **Drills DSA patterns.** Arrays & Hashing, Two Pointers, Sliding Window, Monotonic Stack, Binary Search, Linked Lists, Trees, Tries, Heaps, Backtracking, Graphs, DP, Greedy, and Intervals. Uses a 4-tier Socratic hint ladder instead of dumping the answer.
+3. **Practices system design and CS basics.** APIs, caching, message queues, databases, concurrency, networking, testing, and security fundamentals.
+4. **Rehearses STAR stories.** Uses your real experiences and signature story from `application_profile.md`, not invented ones.
+5. **Tailors to a role or JD.** Paste a job description and Leety pulls out the stack, recommends 3 to 5 targeted problems, maps your best stories to their values, and offers a mock round in that company's format.
+6. **Scores the mock round.** Gives quick feedback on problem solving, communication, code quality, and complexity, plus 1 to 3 concrete improvements.
+
+If you mention a skill gap like Go or SQL, Leety is honest about it and gives you a short ramp-up plan. You pick the coding language.
+
+## Privacy
+
+Your personal info stays out of git by default. `.gitignore` already covers:
+
+- `application_profile.md`
+- `applications.json`
+- `*.pdf` and `*.docx`
+
+So you can push this repo publicly without leaking your life story.
+
+- **No credentials stored.** Jobby never asks for or saves passwords.
+- **No fabricated experience.** Both agents are instructed to stay grounded in your profile.
+- **No auto-submit.** Jobby always pauses before the final Submit button.
+
+## Make it yours
+
+- Change your target cities, work style, or blocked companies in `application_profile.md` Section 4.
+- Add new STAR stories, your signature story, or accuracy notes in Section 6.
+- Update salary ranges, EEO defaults, cover letter policy, outreach, and batch cadence in Section 7.
+- Tweak your voice, core strengths, and culture-fit details in Section 8.
+
+## Contributing
+
+Issues and PRs welcome. If you improved a prompt or fixed a weird ATS edge case, share it.
+
+MIT licensed. See [LICENSE](LICENSE).

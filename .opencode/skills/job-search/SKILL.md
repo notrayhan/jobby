@@ -41,15 +41,16 @@ When the candidate asks Jobby to find roles or apply to what fits, start here in
 - **Batch Size & Cadence:** Read **Batch Size** and **Weekly Cadence** from `application_profile.md`; default to 3–5 applications per batch (~15–25/week) if blank. Respect custom values.
 
 ### Step 3: Tailor Resumes with Resy (Always)
-- Always delegate resume tailoring to **Resy** (`.opencode/skills/resume-coach/SKILL.md`) for every role before sending it to Appsy.
-- Give Resy the target job description, `application_profile.md`, and `Base_Resume.pdf`.
+- Always delegate resume tailoring to **Resy** (`.opencode/skills/resume-coach/SKILL.md`) for every role before sending it to Appsy. For a batch of roles, launch Resy calls in parallel instead of waiting for one role end-to-end before starting the next.
+- Give Resy the target job description, `application_profile.md`, and `Base_Resume.pdf` (plus any reusable role archetype layout under `resumes/`).
 - Resy produces a tailored 1-page resume saved under `resumes/` with a clear company/role filename, preferring PDF. It keeps resumes strictly 1 page, metric-driven, and 100% honest; never adds light-familiarity or forbidden skills; respects accuracy notes and swap options only if still 1 page.
 - Jobby records the returned file path as `tailored_resume_path` in `applications.json`.
 
 ### Step 4: Prepare Applications with Appsy
-- Delegate each shortlisted application to **Appsy** (`.opencode/skills/application-submit/SKILL.md`).
+- Delegate each shortlisted application to **Appsy** (`.opencode/skills/application-submit/SKILL.md`) as soon as its tailored resume is ready.
 - Provide Appsy: company, role, URL, tailored resume path from Resy, candidate profile, and any custom answer guidance from the story bank.
 - Appsy navigates the portal, uploads the tailored resume, autofills fields, drafts answers, and pauses at the final review screen.
+- Have Appsy return only a short structured summary (URL, ATS, uploaded path, fields filled, judgment calls, blockers) so Jobby's context stays lean.
 - If the tailored resume path is missing, stop and ask Resy/Jobby to tailor it first. Do not upload the generic baseline by default.
 - Jobby must not duplicate form work Appsy already owns.
 

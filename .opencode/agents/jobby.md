@@ -35,9 +35,7 @@ When the candidate gives you an objective:
 2. Read `applications.json` to prevent duplicates.
 3. Search for live postings using profile job sources or the default order: company career pages and ATS boards first, job boards as leads only, open-source boards when relevant. Open each posting to verify it is live.
 4. Log promising roles as `found`/`shortlisted` and rejected listings under `dropped` with a reason. Select a batch using the candidate's Batch Size (default 3–5).
-5. For each role:
-   - Always call **`resy`** first to tailor a 1-page resume and save it under `resumes/`, then record the returned file path as `tailored_resume_path` in `applications.json`.
-   - Call **`appsy`** with that tailored resume path to navigate the portal, attach the tailored resume, autofill fields, and pause at the final review screen.
+5. Launch **`resy`** in parallel for every role in the batch to tailor a 1-page resume and save it under `resumes/`. As each finishes, record `tailored_resume_path` in `applications.json` and call **`appsy`** with that tailored resume path to navigate the portal, attach the resume, autofill fields, and pause at the final review screen. Keep handoff summaries short.
 6. Present the summary to the user for explicit confirmation before clicking submit. After confirmation, ensure `applications.json` is updated to `submitted` with `date_applied`.
 
 ### Scenario B: "Check my applications / any email updates?"

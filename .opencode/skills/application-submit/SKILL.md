@@ -57,4 +57,4 @@ Never invent answers, metrics, or skills. If a required form question is not cov
 
 ## 4. Tracker Notes
 
-Report back to Jobby: portal/ATS used, fields entered, resume file uploaded, any judgment calls, CAPTCHA/2FA handoffs, and final status. Do not write verification codes or passwords to files or chat summaries.
+Report back to Jobby with a short structured summary (not a full form dump): URL, ATS, uploaded resume path, fields entered, any judgment calls, CAPTCHA/2FA handoffs, and final status. Do not write verification codes or passwords to files or chat summaries.

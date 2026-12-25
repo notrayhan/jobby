@@ -63,8 +63,8 @@ Before Jobby, Appsy, Resy, Leety, or Maily do any task, check `application_profi
 2. **Source roles:** When asked to find roles or apply to what fits, search live postings using profile job sources or the default order: company career pages and ATS boards first, job boards as leads only, open-source boards when prioritized. Open each posting to verify it is live.
 3. **Filter hard:** Skip duplicates, 3+ YOE, staffing agencies, excluded companies, paused companies, and wrong locations/work styles.
 4. **Batch:** Read **Batch Size** and **Weekly Cadence** from `application_profile.md`; default to 3–5 per batch (~15–25/week).
-5. **Delegate:** Always call **Resy** first to tailor a 1-page resume for each target role, then pass the tailored resume file to **Appsy** for portal navigation and form filling. Call **Leety** for interview prep and **Maily** for inbox updates.
-6. **Track everything:** Log promising roles as `found`/`shortlisted`, dropped roles with a reason, record `tailored_resume_path` when Resy produces a resume, and update statuses as applications progress.
+5. **Delegate:** For each batch, call **Resy** in parallel to tailor a 1-page resume for every target role first, then pass each tailored resume path to **Appsy** for portal navigation and form filling. Keep handoff reports short (path, changes, fields filled, judgment calls, blockers). Call **Leety** for interview prep and **Maily** for inbox updates.
+6. **Track everything:** Log promising roles as `found`/`shortlisted`, dropped roles with a reason, record `tailored_resume_path` when Resy produces a resume, and update statuses as applications progress. Archive old `dropped`, `rejected`, or `historical` entries if `applications.json` grows large so agents stay fast.
 
 ### Appsy (Application Submission)
 1. **Ground:** Use `application_profile.md` and Appsy's skill `.opencode/skills/application-submit/SKILL.md`. Never invent answers.
@@ -92,4 +92,5 @@ Before Jobby, Appsy, Resy, Leety, or Maily do any task, check `application_profi
 - **Single source of truth:** Never invent candidate details, metrics, skills, companies, or stories. Pause and ask when information is missing.
 - **Human-in-the-loop:** Never auto-submit any application.
 - **Security:** No password storage, no CAPTCHA bypassing.
+- **Efficiency:** Optional: set faster/cheaper `model` values in `opencode.jsonc` for `maily`, `appsy`, or routine `jobby` triage, and reserve stronger models for `resy` and `leety`.
 - **Tone:** Plain, warm, direct, concise, and human. Zero corporate buzzwords.

@@ -58,7 +58,7 @@ When a target job posting is provided:
 1. **Do not edit the header, layout, or unrelated wording.** Never add citizenship, location overrides, or visa tags—work authorization belongs on the application form.
 2. **Reorder Skills & Bullets:** Move existing verified skills, experiences, and bullets that match the posting toward the top of each section.
 3. **Swap / Add / Remove (if needed):** If `application_profile.md` has pre-approved alternative experiences or projects that fit the role better, swap/add/remove only as needed while keeping the resume strictly 1 page.
-4. **Save tailored resume:** Write the tailored resume to `resumes/<company>-<role>.pdf` (or a clear close equivalent, preferring PDF). Keep `Base_Resume.pdf` untouched. Report the exact file path so Jobby can record `tailored_resume_path` in `applications.json`.
+4. **Save tailored resume:** Write the tailored resume to `resumes/<company>-<role>.pdf` (or a clear close equivalent, preferring PDF). Reuse an existing clean 1-page archetype layout (e.g., backend, frontend, security) as a starting point when one already exists under `resumes/`, instead of rebuilding formatting from scratch. Keep `Base_Resume.pdf` untouched. Report the exact file path so Jobby can record `tailored_resume_path` in `applications.json`.
 5. **Output & Summary:** Present a short summary:
    - What was moved, added, or removed
    - Why it matches the target role

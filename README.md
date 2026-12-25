@@ -44,7 +44,8 @@ jobby-leety/
 │   │   └── leety.md               <-- Agent 2: interview coach
 │   └── skills/                    <-- Project-scoped skills (only active inside this repo)
 │       ├── job-search/SKILL.md    <-- Jobby's application workflow
-│       └── interview-coach/SKILL.md <-- Leety's coaching workflow
+│       ├── interview-coach/SKILL.md <-- Leety's coaching workflow
+│       └── profile-grill/SKILL.md <-- Interactive setup that fills your profile by grilling you
 ├── .claude/skills/                <-- Thin skill wrappers for Claude Code discovery
 ├── scripts/
 │   └── verify-setup.sh            <-- Checks your setup before you start
@@ -71,6 +72,12 @@ OpenCode gets you native `jobby` and `leety` agents and auto-discovers the proje
 
 All the skills stay scoped to this repo, so they won't show up in your other projects.
 
+### Fill your profile by getting grilled
+
+Don't feel like writing `application_profile.md` by hand? Start your CLI in the repo and say "grill me on my application profile."
+
+It's based on Matt Pocock's `grill-me` pattern, adapted for job applicants. It asks a round of numbered questions with a recommended answer, waits for you to confirm or correct them, then asks the next round based on what you said. Before starting it reads `Base_Resume.pdf` and `applications.json` so you aren't retyping stuff it can already find. Questions adapt to your target role and field (backend, frontend, security, systems, data/ML, and so on) and push for real metrics and stories instead of vague answers. It only writes the profile after you confirm the summary, and it won't invent details—unknowns stay as `TODO`s.
+
 ## Setup
 
 ### 1. Clone it
@@ -93,7 +100,9 @@ The tracker template has sample applications, a contact, a dropped role, and the
 
 The agents only work as well as you're willing to make them work. Be as detailed as you can in `application_profile.md`: real metrics, real stories, real filters, your real voice. Jobby and Leety can't read your mind, and they're built not to make stuff up. The more honest detail you give them, the better your answers and mock rounds will be.
 
-Open `application_profile.md` and fill in:
+Don't feel like filling out the template by hand? Use the grilling flow above: start your CLI and say *"grill me on my application profile."*
+
+Or just open `application_profile.md` and fill in:
 
 - Contact details and education
 - Work authorization (US citizen, green card, visa, EU passport, etc.)

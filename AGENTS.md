@@ -24,7 +24,8 @@ The system operates around two specialized AI agents that share a common state a
 │   │   └── leety.md             <-- Primary Agent 2: Technical & Behavioral Interview Coach
 │   └── skills/                  <-- Project-scoped skills (auto-discovered in this repo only)
 │       ├── job-search/SKILL.md      <-- Application workflow, form filling & verification
-│       └── interview-coach/SKILL.md <-- Socratic DSA, system design & STAR behavioral prep
+│       ├── interview-coach/SKILL.md <-- Socratic DSA, system design & STAR behavioral prep
+│       └── profile-grill/SKILL.md   <-- Interactive onboarding to fill application_profile.md
 └── scripts/
     └── verify-setup.sh          <-- Setup diagnostic script
 ```
@@ -36,6 +37,7 @@ The system operates around two specialized AI agents that share a common state a
 1. **`application_profile.md` (Candidate Profile):**
    - Single source of truth for candidate identity, contact details, education, work authorization, targeting filters, verified skills, resume rules, STAR story bank, and personal voice.
    - **Rule:** Never invent or assume facts, metrics, skills, or stories not present in this file. If a form question or interview prompt requires unknown information, pause and ask the candidate.
+   - **Onboarding:** If the file is missing, blank, or still has template placeholders, use the `profile-grill` skill (`.opencode/skills/profile-grill/SKILL.md`) to interview the candidate in rounds and fill it in.
 
 2. **`applications.json` (Application Tracker):**
    - Active database tracking every target, pending, submitted, and completed application, plus contacts and dropped roles.

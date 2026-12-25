@@ -53,7 +53,7 @@ else
 fi
 
 # 4. Check core workspace files
-if [ -f "opencode.jsonc" ] && [ -f "AGENTS.md" ] && [ -f ".opencode/skills/job-search/SKILL.md" ] && [ -f ".opencode/skills/interview-coach/SKILL.md" ] && [ -f ".opencode/agents/jobby.md" ] && [ -f ".opencode/agents/leety.md" ]; then
+if [ -f "opencode.jsonc" ] && [ -f "AGENTS.md" ] && [ -f ".opencode/skills/job-search/SKILL.md" ] && [ -f ".opencode/skills/interview-coach/SKILL.md" ] && [ -f ".opencode/skills/profile-grill/SKILL.md" ] && [ -f ".opencode/agents/jobby.md" ] && [ -f ".opencode/agents/leety.md" ]; then
     echo -e "${GREEN}✓ Core config, agent, and skill files found.${NC}"
 else
     echo -e "${RED}✗ One or more core workspace files are missing.${NC}"

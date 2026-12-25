@@ -12,9 +12,10 @@ This is a tailored version of the `grill-me` / `grilling` pattern. Instead of sh
 Interviewing starts only after you've checked what you can already know:
 
 1. If `application_profile.md` doesn't exist, copy `templates/application_profile.template.md` to `application_profile.md`. Read it and flag blank or placeholder fields.
-2. Read `Base_Resume.pdf` if it exists and pull out name, contact links, education, dates, roles, projects, stacks, and metrics.
-3. Check `applications.json` for existing target roles, locations, company types, and statuses.
-4. Look at linked GitHub/portfolio if the candidate shares them and it helps confirm projects or skills.
+2. If `applications.json` doesn't exist, copy `templates/applications.template.json` to `applications.json`.
+3. Read `Base_Resume.pdf` if it exists and pull out name, contact links, education, dates, roles, projects, stacks, and metrics. If it is missing, ask the candidate to put it in the repo root, or collect the basics by asking.
+4. Check `applications.json` for existing target roles, locations, company types, and statuses.
+5. Look at linked GitHub/portfolio if the candidate shares them and it helps confirm projects or skills.
 
 Finding facts is your job. Don't ask the candidate something you could look up or infer from their resume; confirm it instead ("Your resume says X — right?"). Never invent missing facts.
 

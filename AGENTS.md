@@ -37,7 +37,7 @@ The system operates around two specialized AI agents that share a common state a
 1. **`application_profile.md` (Candidate Profile):**
    - Single source of truth for candidate identity, contact details, education, work authorization, targeting filters, verified skills, resume rules, STAR story bank, and personal voice.
    - **Rule:** Never invent or assume facts, metrics, skills, or stories not present in this file. If a form question or interview prompt requires unknown information, pause and ask the candidate.
-   - **Onboarding:** If the file is missing, blank, or still has template placeholders, use the `profile-grill` skill (`.opencode/skills/profile-grill/SKILL.md`) to interview the candidate in rounds and fill it in.
+   - **Onboarding:** If the candidate says "set me up" or the file is missing, blank, or still has template placeholders, use the `profile-grill` skill (`.opencode/skills/profile-grill/SKILL.md`) to copy any missing starter files, interview the candidate in rounds, and fill in `application_profile.md`. Create `applications.json` from `templates/applications.template.json` if it is missing.
 
 2. **`applications.json` (Application Tracker):**
    - Active database tracking every target, pending, submitted, and completed application, plus contacts and dropped roles.

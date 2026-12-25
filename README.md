@@ -23,24 +23,16 @@ Use a browser MCP with a persistent profile if you're logging into portals so se
 ```bash
 git clone https://github.com/notrayhan/jobby-leety.git
 cd jobby-leety
-cp templates/application_profile.template.md application_profile.md
-cp templates/applications.template.json applications.json
-```
-
-Fill in `application_profile.md` (or let the bot grill you, below), then drop your 1-page PDF resume in the root folder as `Base_Resume.pdf`. The template tracker has sample entries you can keep or delete.
-
-```bash
-./scripts/verify-setup.sh
 opencode   # or claude, codex, gemini, cursor, etc.
 ```
 
-`application_profile.md`, `applications.json`, and PDF/DOCX resumes are git-ignored so your personal info stays out of git.
+That's it. Open your CLI in the repo and say *"set me up"* or *"grill me on my application profile."*
 
-### Fill your profile by getting grilled
+The agent copies the templates, creates `application_profile.md` and `applications.json`, and interviews you to fill in your profile. Have your 1-page resume PDF ready in the repo root as `Base_Resume.pdf` (or tell the agent where it is).
 
-Don't feel like writing the profile by hand? Start your CLI in the repo and say *"grill me on my application profile."*
+The grilling flow is based on Matt Pocock's `grill-me` pattern, adapted for applicants. It asks a round of numbered questions with recommended answers, reads your resume first so you don't retype stuff, and tailors follow-ups to your target role and field. It pushes for real metrics and stories, writes the profile only after you confirm the summary, and leaves `TODO`s instead of inventing details.
 
-It's based on Matt Pocock's `grill-me` pattern, adapted for applicants. It asks a round of numbered questions with recommended answers, reads `Base_Resume.pdf` and `applications.json` first so you don't retype stuff, and tailors follow-ups to your target role and field. It pushes for real metrics and stories, writes the profile only after you confirm the summary, and leaves `TODO`s instead of inventing details.
+`application_profile.md`, `applications.json`, and PDF/DOCX resumes are git-ignored so your personal info stays out of git. If you want to check your setup later, run `./scripts/verify-setup.sh`.
 
 ## Using Jobby
 

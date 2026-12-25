@@ -16,7 +16,8 @@ cp templates/application_profile.template.md application_profile.md
 ## 0. Base Resume & Resume Rules
 
 - **Base Resume File:** `Base_Resume.pdf` (in workspace root)
-- **Tailoring Rule:** Always keep tailored resumes **strictly 1 page**, clean, metric-driven, and 100% accurate.
+- **Tailored Resume Folder:** `resumes/` (git-ignored). Keep each tailored resume with a clear company/role filename; record its path in `applications.json` (`tailored_resume_path`).
+- **Tailoring Rule:** Always tailor a resume with Resy before Appsy sends an application. Keep tailored resumes **strictly 1 page**, clean, metric-driven, and 100% accurate, and leave `Base_Resume.pdf` untouched.
 - **Per-Role Tailoring:** Reorder and highlight the most relevant skills, projects, and experience bullets for each role so you can expand naturally in interviews.
 - **Never Include:** Do not add skills listed as "light familiarity" or unverified to resumes. Do not fabricate metrics or experience.
 - **GPA Rule:** Keep GPA off resumes unless it is >= 3.5 (or your profile explicitly says otherwise); only enter it on forms when strictly required.
@@ -138,7 +139,9 @@ Document 2 to 4 concrete stories using the **STAR** method (Situation, Task, Act
 
 Standard answers to automate form filling and run your search the way you want:
 
-- **Batch Cadence:** [e.g. Prepare batches of 3–5 applications (~15–25/week), always pausing before final Submit.]
+- **Batch Size:** [e.g. 3–5 applications per batch. If left blank, Jobby defaults to 3–5.]
+- **Weekly Cadence:** [e.g. ~15–25 applications per week]
+- **Verification Gate:** Always pause right before final Submit for my review.
 - **Voluntary Demographic Self-Identification (EEO):**
   - Gender: `Prefer not to say`
   - Race / Ethnicity: `Prefer not to say`

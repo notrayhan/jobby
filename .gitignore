@@ -1,6 +1,7 @@
 # Personal application details & state (keep off git)
 application_profile.md
 applications.json
+resumes/
 *.pdf
 *.docx
 

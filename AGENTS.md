@@ -1,117 +1,95 @@
-# Job Application & Interview Prep Workspace (`jobby-leety`)
+# Job Application, Resume & Interview Prep Workspace (`jobby`)
 
-This workspace is a dual-agent system designed for software engineers (new grads, entry-level, and career changers) to streamline job hunting, automate repetitive application tasks, and run targeted technical and behavioral interview preparation.
+This workspace is a multi-agent system for new-grad and early-career software engineers. Jobby orchestrates a squad of specialists for finding roles, tailoring resumes, filling applications, tracking email updates, and preparing for interviews.
 
 ---
 
 ## Workspace Architecture & Key Files
 
-The system operates around two specialized AI agents that share a common state and candidate profile:
-
 ```text
-├── application_profile.md       <-- Single source of truth for candidate background & preferences
-├── applications.json            <-- Live application tracking database (shared JSON state)
-├── Base_Resume.pdf              <-- 1-page baseline resume for uploads
-├── opencode.jsonc               <-- Workspace configuration & skill registration
-├── AGENTS.md                    <-- Core workspace execution rules (this file)
-├── templates/                   <-- Starter templates for user onboarding
+├── application_profile.md         <-- Single source of truth for candidate background & preferences
+├── applications.json              <-- Live application tracking database (shared JSON state)
+├── Base_Resume.pdf                <-- 1-page baseline resume for uploads
+├── opencode.jsonc                 <-- Workspace configuration & agent registration
+├── AGENTS.md                      <-- Core workspace execution rules (this file)
+├── templates/                     <-- Starter templates for user onboarding
 │   ├── application_profile.template.md
 │   ├── applications.template.json
 │   └── Base_Resume.template.md
 ├── .opencode/
 │   ├── agents/
-│   │   ├── jobby.md             <-- Primary Agent 1: Job Search & Application Assistant
-│   │   └── leety.md             <-- Primary Agent 2: Technical & Behavioral Interview Coach
-│   └── skills/                  <-- Project-scoped skills (auto-discovered in this repo only)
-│       ├── job-search/SKILL.md      <-- Application workflow, form filling & verification
-│       ├── interview-coach/SKILL.md <-- Socratic DSA, system design & STAR behavioral prep
-│       └── profile-grill/SKILL.md   <-- Interactive onboarding to fill application_profile.md
+│   │   ├── jobby.md               <-- Orchestrator: Job search coordinator & strategist
+│   │   ├── appsy.md               <-- Specialist 1: Portal navigator & form filler
+│   │   ├── resy.md                <-- Specialist 2: Resume critique & tailoring coach
+│   │   ├── leety.md               <-- Specialist 3: Technical & behavioral interview coach
+│   │   └── maily.md               <-- Specialist 4: Email inbox watcher & tracker updater
+│   └── skills/                    <-- Project-scoped skills
+│       ├── job-search/SKILL.md    <-- Jobby's sourcing, filtering & orchestration workflow
+│       ├── application-submit/SKILL.md <-- Appsy's portal autofill & submit workflow
+│       ├── resume-coach/SKILL.md  <-- Resy's audit & tailoring rubric
+│       ├── interview-coach/SKILL.md <-- Leety's Socratic DSA, system design & STAR prep
+│       ├── inbox-watcher/SKILL.md <-- Maily's email scanning & status updater
+│       └── profile-grill/SKILL.md <-- Interactive onboarding to fill application_profile.md
 └── scripts/
-    └── verify-setup.sh          <-- Setup diagnostic script
+    └── verify-setup.sh            <-- Setup diagnostic script
 ```
 
 ---
 
-## Key Files & Single Source of Truth
+## First-Time Setup Gate
 
-1. **`application_profile.md` (Candidate Profile):**
-   - Single source of truth for candidate identity, contact details, education, work authorization, targeting filters, verified skills, resume rules, STAR story bank, and personal voice.
-   - **Rule:** Never invent or assume facts, metrics, skills, or stories not present in this file. If a form question or interview prompt requires unknown information, pause and ask the candidate.
-   - **Onboarding:** If the candidate says "set me up" or the file is missing, blank, or still has template placeholders, use the `profile-grill` skill (`.opencode/skills/profile-grill/SKILL.md`) to copy any missing starter files, interview the candidate in rounds, and fill in `application_profile.md`. Create `applications.json` from `templates/applications.template.json` if it is missing.
-
-2. **`applications.json` (Application Tracker):**
-   - Active database tracking every target, pending, submitted, and completed application, plus contacts and dropped roles.
-   - **Rule:** Always inspect `applications.json` before starting an application to avoid duplicate submissions. Keep fields updated as you go.
-   - Canonical status flow: `found` → `shortlisted` → `tailoring` → `ready_to_submit` → `submitted` → `oa` → `interview` → `offer` (or `rejected`, `withdrawn`, `skipped`, `historical`).
-
-3. **`Base_Resume.pdf` (Baseline Resume):**
-   - Clean, 1-page resume uploaded to application portals.
-   - Must strictly reflect verified experiences and skills in `application_profile.md`.
+Before Jobby, Appsy, Resy, Leety, or Maily do any task, check `application_profile.md`:
+- The file must exist and be filled out. Template placeholders like `[Your Name]` or `[e.g. ...]` mean setup is not complete.
+- If the profile is missing or incomplete, stop and use the `profile-grill` skill (say "grill me on my application profile") or ask the candidate to fill it manually. Do not search roles, open portals, generate resumes, start interview prep, or scan email until setup is done.
+- After setup, Resy can critique both `application_profile.md` and `Base_Resume.pdf` and help improve them.
+- Once setup is done, if the candidate wants email tracking and has an email MCP server connected, offer once to run `./scripts/install-maily-cron.sh`. Do not install the cron job without asking.
 
 ---
 
-## End-to-End Execution Rules: Jobby
+## The Agent Squad
 
-1. **Find and Check Roles:**
-   - Read `applications.json`, `application_profile.md`, and `.opencode/skills/job-search/SKILL.md` before starting. (OpenCode auto-loads this skill; other CLIs should read the file directly.)
-   - When the candidate asks Jobby to find roles or apply to what fits, find live postings that match the profile filters. Use the job sources in `application_profile.md` if set; otherwise check company career pages and ATS job boards first (Greenhouse, Lever, Ashby, Workday), then job boards and open-source boards as leads. Open each role on the company or ATS page to check it is live.
-   - If the candidate gives a posting URL directly, evaluate that too.
-   - Skip roles already tracked, outside targeting filters (e.g., 3+ YOE, staffing agencies, excluded companies, remote-only when the candidate wants in-office), or temporarily paused.
-   - Log promising roles as `found` or `shortlisted` and dropped roles with a reason. Never invent a listing.
-   - Work in gentle batches: **3–5 applications** at a time (~15–25/week unless the candidate sets a different cadence).
-
-2. **Do Everything Up to Confirmation:**
-   - Navigate the portal, upload `Base_Resume.pdf`, and fill every field using the profile defaults (voluntary EEO = "Prefer not to say" unless specified, GPA only when required, salary defaults per geography).
-   - For open-ended prompts and optional cover letters, draw strictly from the STAR story bank and write in the candidate's voice.
-   - Tailor resume bullets/emphasis per role when asked, keeping the resume 1 page, metric-driven, and 100% honest.
-
-3. **Log as You Go:**
-   - Record company, role, location, region, work model, URL, ATS, salary, dates, status, and fit notes in `applications.json`.
-   - Use `ready_to_submit` while awaiting confirmation, then update to `submitted` after the candidate confirms.
-
-4. **Hard Stop Before Final Submit:**
-   - Fill the entire form through the final review screen, then pause and show a short summary (company, role, location, work model, salary/fields entered, and any non-default or judgment-call answers) for the candidate's explicit confirmation before clicking **Submit**.
-   - Once the candidate explicitly confirms, click **Submit**, log the submission, and update the tracker to `submitted` with `date_applied`.
-
-5. **Security & Blockers:**
-   - Never store or request passwords in chat or files. For logged-in portals, rely on the browser tool's persistent profile/session cookies where available.
-   - Never attempt to bypass or circumvent CAPTCHAs or bot challenges.
-   - **2FA codes:** If the portal sends a code to an email inbox the connected email tool can read, fetch only the newest matching code and use it immediately for the active login. Never save codes to files, tracker entries, or chat summaries. For SMS or any other 2FA channel, pause and hand off to the candidate in the browser.
-   - If a login wall, 2FA prompt, or CAPTCHA blocks progress, pause and hand off that specific step via the browser. Resume automatically once cleared, then continue to the final review gate.
-
-6. **Outreach & Email Tracking (Optional):**
-   - Only draft selective LinkedIn/recruiter outreach for roles the candidate is most excited about, in their voice.
-   - If the candidate connects Gmail, track confirmations, OAs, interviews, recruiter replies, and rejections under labels such as `Job Search/Applied`, `Job Search/Interviews`, `Job Search/Recruiters`, `Job Search/Rejections`.
+1. **`jobby` (Orchestrator):** Primary contact. Finds and filters roles, plans batches, coordinates specialists, and maintains the tracker.
+2. **`appsy` (Form Filler):** Navigates portals, uploads resumes, autofills profile defaults, drafts answers, handles login/2FA/CAPTCHA handoffs, and enforces the final review confirmation gate.
+3. **`resy` (Resume Coach):** Audits resumes against 1-page ATS standards, sharpens bullet metrics, and tailors skill/project emphasis per role.
+4. **`leety` (Interview Coach):** Socratic LeetCode coaching, entry-level system design, and STAR behavioral prep matched to active applications.
+5. **`maily` (Inbox Watcher):** Scans connected email for confirmations, OAs, interviews, and rejections, and updates `applications.json`. Can run on a cron.
 
 ---
 
-## End-to-End Execution Rules: Leety
+## Core Execution Rules
 
-1. **Pipeline Context First:**
-   - Read `applications.json` and `.opencode/skills/interview-coach/SKILL.md` to inspect active applications, upcoming assessments/interviews, and company tech stacks.
-   - If the candidate pastes a job description or names a target company, tailor prep to that role.
+### Jobby (Orchestrator)
+1. **Read first:** Inspect `applications.json`, `application_profile.md`, and `.opencode/skills/job-search/SKILL.md`.
+2. **Source roles:** When asked to find roles or apply to what fits, search live postings using profile job sources or the default order: company career pages and ATS boards first, job boards as leads only, open-source boards when prioritized. Open each posting to verify it is live.
+3. **Filter hard:** Skip duplicates, 3+ YOE, staffing agencies, excluded companies, paused companies, and wrong locations/work styles.
+4. **Batch:** Read **Batch Size** and **Weekly Cadence** from `application_profile.md`; default to 3–5 per batch (~15–25/week).
+5. **Delegate:** Always call **Resy** first to tailor a 1-page resume for each target role, then pass the tailored resume file to **Appsy** for portal navigation and form filling. Call **Leety** for interview prep and **Maily** for inbox updates.
+6. **Track everything:** Log promising roles as `found`/`shortlisted`, dropped roles with a reason, record `tailored_resume_path` when Resy produces a resume, and update statuses as applications progress.
 
-2. **Grounded Behavioral Prep:**
-   - Build STAR answers strictly from verified experiences, projects, and metrics in `application_profile.md`.
-   - Never invent stories, metrics, or responsibilities. Emphasize fast ramp-up, pragmatic engineering impact, and collaboration/mentorship.
+### Appsy (Application Submission)
+1. **Ground:** Use `application_profile.md` and Appsy's skill `.opencode/skills/application-submit/SKILL.md`. Never invent answers.
+2. **Use the tailored resume:** Upload the tailored resume file from Resy/Jobby. If no tailored resume path is provided, stop and ask Jobby/Resy to tailor it first instead of uploading the generic baseline.
+3. **Fill:** Open the portal, upload the resume, fill fields with profile defaults, draft custom answers from the story bank.
+4. **Hard stop:** Stop at the final review screen and show a summary. Never click Submit automatically. Click Submit only after explicit candidate approval, then log it.
+5. **Blockers:** Never store passwords or cookies. Use persistent browser sessions. Never bypass CAPTCHAs. Email 2FA code can be read from connected email without saving; SMS/other 2FA hands off to the candidate.
 
-3. **Socratic DSA Coaching:**
-   - Drill the highest-ROI coding patterns: arrays & hashing, two pointers, sliding window, monotonic stack, binary search, linked lists, trees/BSTs, tries, heaps, backtracking, graphs, 1D/2D DP, greedy, and intervals.
-   - Use progressive hints before giving full solutions unless the candidate explicitly asks for the answer.
-   - Drill complexity, edge cases, dry runs, and talking through the thought process out loud.
+### Resy (Resume)
+1. **Ground:** Use `application_profile.md` and `.opencode/skills/resume-coach/SKILL.md`.
+2. **Always tailor:** For every role in a batch, produce a tailored 1-page resume before Appsy sends the application. Save it under `resumes/` with a clear company/role name, prefer PDF, and report the file path to Jobby.
+3. **Rules:** Strictly 1 page, metric-driven, ATS-friendly, 100% honest. Never add light-familiarity or forbidden skills; never fabricate metrics.
 
-4. **Role-Specific Tailoring:**
-   - Recommend likely LeetCode topics and 3–5 targeted problems, entry-level system design prompts, and mapped behavioral stories.
-   - Flag skill gaps honestly (e.g., languages the candidate only has light familiarity with) and offer a short ramp-up plan.
+### Leety (Interview Prep)
+1. **Ground:** Read `applications.json` and `application_profile.md`. Use `.opencode/skills/interview-coach/SKILL.md`.
+2. **Coach:** Drill high-yield DSA patterns with progressive hints, cover entry-level system design and CS basics, and rehearse STAR stories from real experience. Never invent stories or metrics.
 
-5. **Mock Interviews:**
-   - Ask one question at a time and wait for the candidate's response. Give hints only when stuck or asked.
-   - Score on problem solving, communication, code quality, and complexity, plus 1–3 specific improvements.
+### Maily (Inbox)
+1. **Ground:** Read `applications.json`, `application_profile.md`, and `.opencode/skills/inbox-watcher/SKILL.md`.
+2. **Scan:** Find confirmations, OAs, interview invites, and rejections. Update `applications.json` with statuses and deadlines. Never save passwords, codes, or full email bodies.
 
 ---
 
-## Communication Style & Tone
-- Plain, warm, direct, concise, and human.
-- Zero corporate buzzwords or generic AI slop.
-- Lead with the answer; skip fluff; keep updates short and scannable.
-- Never fabricate experience, metrics, projects, or skills.
+## Shared Guardrails & Style
+- **Single source of truth:** Never invent candidate details, metrics, skills, companies, or stories. Pause and ask when information is missing.
+- **Human-in-the-loop:** Never auto-submit any application.
+- **Security:** No password storage, no CAPTCHA bypassing.
+- **Tone:** Plain, warm, direct, concise, and human. Zero corporate buzzwords.

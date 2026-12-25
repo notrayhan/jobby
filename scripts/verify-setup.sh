@@ -9,17 +9,17 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-echo -e "${BLUE}=== Jobby & Leety Workspace Diagnostic Check ===${NC}\n"
+echo -e "${BLUE}=== Jobby Workspace Diagnostic Check ===${NC}\n"
 
 ERRORS=0
 WARNINGS=0
 
 # 1. Check application_profile.md
 if [ -f "application_profile.md" ]; then
-    if grep -q "\[Your Name\]" application_profile.md; then
-        echo -e "${YELLOW}! application_profile.md still contains template placeholders (found [Your Name]).${NC}"
-        echo -e "  Fill in your details before running Jobby or Leety."
-        WARNINGS=$((WARNINGS + 1))
+    if grep -Eq "\[Your Name\]|\[e\.g\.|\[List any" application_profile.md; then
+        echo -e "${RED}✗ application_profile.md still contains template placeholders.${NC}"
+        echo -e "  Complete setup first: say ${YELLOW}\"grill me on my application profile\"${NC} in your CLI, or fill the profile manually."
+        ERRORS=$((ERRORS + 1))
     else
         echo -e "${GREEN}✓ application_profile.md found.${NC}"
     fi
@@ -53,7 +53,7 @@ else
 fi
 
 # 4. Check core workspace files
-if [ -f "opencode.jsonc" ] && [ -f "AGENTS.md" ] && [ -f ".opencode/skills/job-search/SKILL.md" ] && [ -f ".opencode/skills/interview-coach/SKILL.md" ] && [ -f ".opencode/skills/profile-grill/SKILL.md" ] && [ -f ".opencode/agents/jobby.md" ] && [ -f ".opencode/agents/leety.md" ]; then
+if [ -f "opencode.jsonc" ] && [ -f "AGENTS.md" ] && [ -f ".opencode/skills/job-search/SKILL.md" ] && [ -f ".opencode/skills/application-submit/SKILL.md" ] && [ -f ".opencode/skills/interview-coach/SKILL.md" ] && [ -f ".opencode/skills/profile-grill/SKILL.md" ] && [ -f ".opencode/skills/resume-coach/SKILL.md" ] && [ -f ".opencode/skills/inbox-watcher/SKILL.md" ] && [ -f ".opencode/agents/jobby.md" ] && [ -f ".opencode/agents/appsy.md" ] && [ -f ".opencode/agents/resy.md" ] && [ -f ".opencode/agents/leety.md" ] && [ -f ".opencode/agents/maily.md" ]; then
     echo -e "${GREEN}✓ Core config, agent, and skill files found.${NC}"
 else
     echo -e "${RED}✗ One or more core workspace files are missing.${NC}"

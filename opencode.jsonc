@@ -4,10 +4,19 @@
   "websearch": true,
   "agents": {
     "jobby": {
-      "description": "Dedicated new-grad SWE job search and application assistant. Finds matching roles, tailors metric-driven resumes and answers, pauses right before final submit, and tracks state in applications.json."
+      "description": "Primary job hunt orchestrator. Evaluates matches, coordinates specialists (Appsy, Resy, Leety, Maily), and maintains pipeline state."
+    },
+    "appsy": {
+      "description": "Dedicated portal navigator and form-filler. Drives the browser, uploads resumes, autofills fields, and halts at the final review screen for verification."
+    },
+    "resy": {
+      "description": "Dedicated SWE resume coach. Audits baseline resumes against ATS/engineering standards, improves bullet metrics, and tailors 1-page resumes per role."
     },
     "leety": {
-      "description": "Dedicated technical interview preparation and mock interview coach. Drills LeetCode/DSA patterns, system design, CS fundamentals, and STAR behavioral answers tailored to companies in applications.json."
+      "description": "Dedicated technical interview coach. Drills LeetCode/DSA patterns, system design, CS fundamentals, and STAR behavioral answers tailored to active applications."
+    },
+    "maily": {
+      "description": "Dedicated email inbox watcher and tracker updater. Scans connected email for confirmations, OAs, interview invites, and rejections, and updates applications.json."
     }
   }
 }

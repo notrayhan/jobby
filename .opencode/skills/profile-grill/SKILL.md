@@ -77,10 +77,10 @@ Ask about the target role's stack and expectations too: "For this role, what lan
 
 Work these branches in dependency order until everything is settled:
 
-1. **Goal & eligibility:** target role/field, level (new grad/entry), target locations/regions, work style (in-office/hybrid/remote), start availability, education timeline, work authorization/sponsorship/secondary regions, export/ITAR status if relevant.
+1. **Goal & eligibility:** target role/field, level (new grad/entry), current home city/location (distinct from school city, and whether to omit it from the resume header), target locations/regions, work style (in-office/hybrid/remote), start availability, education timeline, work authorization/sponsorship/secondary regions, export/ITAR status if relevant.
 2. **Resume & honesty boundaries:** base resume file, 1-page rules, what stays off resumes (GPA rule, forbidden claims), primary skills, frameworks/databases, tools, light-familiarity skills, unverified skills to never claim, default coding language, role-specific stack gaps.
 3. **Story mining (the big one):** 2-4 real STAR stories—flagship internship/project win, hard debugging/systems story, collaboration/mentorship story—plus a signature story, concrete metrics, actions, trade-offs, accuracy/do-not-oversell notes, interview-ready details trimmed from the resume, and swap-option projects.
-4. **Search strategy & defaults:** company types, priority signals, hard exclusions, temporary pauses, job sources (preferred boards, companies to watch, sites to skip; blank means default source order), batch cadence, EEO defaults, salary ranges by region, notice period, cover-letter policy, recruiter outreach policy, optional email tracking, 2FA handling (email readable vs. handoff).
+4. **Search strategy & defaults:** company types, priority signals, hard exclusions, temporary pauses, job sources (preferred boards, companies to watch, sites to skip; blank means default source order), batch size and weekly cadence, EEO defaults, salary ranges by region, notice period, cover-letter policy, recruiter outreach policy, optional email tracking, 2FA handling (email readable vs. handoff).
 5. **Voice & culture fit:** natural writing tone, why this field, 3 core strengths to highlight, authentic hobbies/interests for culture-fit prompts, team culture preferences.
 
 ## Finishing
@@ -89,3 +89,4 @@ Work these branches in dependency order until everything is settled:
 - Wait for the candidate to confirm the shared understanding before finalizing the profile.
 - Once confirmed, write the answers into `application_profile.md` in the matching sections, preserving their facts and wording without embellishing.
 - Run `./scripts/verify-setup.sh` if available and remind them the file is git-ignored because it contains personal data.
+- If the candidate wants email tracking and has an email MCP server connected, offer once to run `./scripts/install-maily-cron.sh` to schedule weekday inbox checks (9am and 5pm by default). Do not install the cron job unless they say yes. If they skip it, remind them they can run it later or change the schedule with `JOBBY_MAILY_SCHEDULE`.

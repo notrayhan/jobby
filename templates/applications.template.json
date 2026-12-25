@@ -17,7 +17,8 @@
     "historical"
   ],
   "rules": {
-    "batch_size": "3-5 applications per batch (15-25/week); always pause before final Submit for candidate verification",
+    "batch_size": "from application_profile.md (default 3-5 applications per batch)",
+    "weekly_cadence": "from application_profile.md (default 15-25 applications per week); always pause before final Submit for candidate verification",
     "level": "new-grad / entry-level, 0-2 YOE; skip 3+ YOE",
     "work_model": "in-office or hybrid only; skip remote-only",
     "skip": [

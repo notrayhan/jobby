@@ -98,6 +98,10 @@ This adds a weekday cron job at 9am and 5pm. It uses OpenCode with the `maily` a
 - Codex, Cursor, and other CLIs that read `AGENTS.md` work from the repo root.
 - Gemini CLI picks up `GEMINI.md`.
 
+---
+
+AI assistance was used during development of this project.
+
 All skills and agents stay scoped to this repo, so they will not show up in your other projects.
 
 ## Make it yours
